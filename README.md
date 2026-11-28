@@ -32,7 +32,7 @@ The judge hosts **1,894 tasks** in 5 sections and 26 groups (plus a small School
 | Exercises | SQL Exercises | 35 | 35 |
 | Exercises | Level C | 37 | 37 |
 | Exercises | Level B | 20 | 20 |
-| Exercises | Level A | 30 | 16 |
+| Exercises | Level A | 30 | 24 |
 | Exercises | Classics & UVa | 123 | 0 |
 | External Competitions | IOI | 55 | 0 |
 | External Competitions | NOI | 18 | 0 |
@@ -51,7 +51,7 @@ The judge hosts **1,894 tasks** in 5 sections and 26 groups (plus a small School
 | Local Competitions | La Salle-Pui Ching P.C. | 110 | 0 |
 | Local Competitions | CityU HKSC | 42 | 0 |
 | School Hosted | School Hosted | 6 | 0 |
-| **Total** | | **1,894** | **504** |
+| **Total** | | **1,894** | **512** |
 
 Tasks are posted group by group, in the judge's own order, starting with the Learn section. The "Posted" column is updated with every batch.
 
