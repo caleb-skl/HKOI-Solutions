@@ -1,0 +1,48 @@
+# E1939P — Bitwise Complement (Python)
+
+Source: https://judge.hkoi.org/task/E1939P · Output-only task (no input) unless stated otherwise
+
+## Problem
+
+Read a non-negative integer A in Python and output its bitwise complement using the ~ operator. In Python, ~x is defined as −x − 1. For example, ~5 = −6 and ~0 = −1.
+
+## Output
+
+Output a single integer, the bitwise complement of A.
+
+## Constraints
+
+- 0 ≤ A ≤ 100000
+
+## Samples
+
+### Sample 1
+
+Input:
+```
+5
+```
+
+Output:
+```
+-6
+```
+
+### Sample 2
+
+Input:
+```
+0
+```
+
+Output:
+```
+-1
+```
+
+## Answer
+
+See [`solution.py`](./solution.py) in this folder.
+
+---
+Task statement © Hong Kong Olympiad in Informatics Organizing Committee, licensed under CC BY-SA 4.0 (as stated on the judge).
