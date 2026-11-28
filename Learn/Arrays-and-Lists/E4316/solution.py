@@ -1,0 +1,6 @@
+n = int(input())
+a = list(map(int, input().split()))
+K = int(input())
+v = a.pop(K - 1)
+a.insert(0, v)
+print(*a)
