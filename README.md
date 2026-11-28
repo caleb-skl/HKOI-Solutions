@@ -24,7 +24,7 @@ The judge hosts **1,894 tasks** in 5 sections and 26 groups (plus a small School
 
 | Section | Group | Tasks | Posted |
 |---|---|---:|---:|
-| Learn | Basic Input/Output, Expressions, and Selection | 118 | 74 |
+| Learn | Basic Input/Output, Expressions, and Selection | 118 | 89 |
 | Learn | Loops and Iteration | 82 | 0 |
 | Learn | Strings and Characters | 75 | 0 |
 | Learn | Arrays and Lists | 68 | 0 |
@@ -51,7 +51,7 @@ The judge hosts **1,894 tasks** in 5 sections and 26 groups (plus a small School
 | Local Competitions | La Salle-Pui Ching P.C. | 110 | 0 |
 | Local Competitions | CityU HKSC | 42 | 0 |
 | School Hosted | School Hosted | 6 | 0 |
-| **Total** | | **1,894** | **74** |
+| **Total** | | **1,894** | **89** |
 
 Tasks are posted group by group, in the judge's own order, starting with the Learn section. The "Posted" column is updated with every batch.
 
