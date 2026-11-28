@@ -1,0 +1,5 @@
+y1, m1, d1 = map(int, input().split())
+y2, m2, d2 = map(int, input().split())
+a = (y1, m1, d1)
+b = (y2, m2, d2)
+print("Before" if a < b else "After" if a > b else "Same")
