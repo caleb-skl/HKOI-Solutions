@@ -1,0 +1,36 @@
+# Subtask 3: exactly two pebbles in row 0, at (0,x) and (0,y),
+# x != y, x + y even. End at the midpoint cell (0, (x+y)/2).
+# The two pebbles are walked toward each other one step at a
+# time; they meet exactly at the midpoint.
+right
+findL:
+pebble atL
+move
+jump findL
+atL:
+get
+move
+pebble meet
+put
+findR:
+move
+pebble atR
+jump findR
+atR:
+get
+left
+left
+move
+pebble meet
+put
+findW:
+move
+pebble turn
+jump findW
+turn:
+left
+left
+jump atL
+meet:
+put
+halt

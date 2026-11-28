@@ -1,0 +1,19 @@
+# Subtask 1: x pebbles in (0,0), y pebbles in (0,1).
+# End in (0,0) if x <= y, else in (0,1). Pebbles need not survive.
+right
+loop:
+pebble L1
+halt
+L1:
+get
+move
+pebble L2
+halt
+L2:
+get
+left
+left
+move
+left
+left
+jump loop

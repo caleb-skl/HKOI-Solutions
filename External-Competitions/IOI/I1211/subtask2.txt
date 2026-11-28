@@ -1,0 +1,58 @@
+# Subtask 2: same start as subtask 1, but the pebble counts in
+# (0,0) and (0,1) must be exactly restored at the end.
+# Phase 1 consumes pairs, counting them in cell (1,1); Davinci
+# carries the matching pebbles. Phase 2 restores one pebble to
+# each of (0,0) and (0,1) per counted pair.
+right
+P1:
+pebble G1
+jump TO2
+G1:
+get
+move
+pebble G2
+jump BACK
+G2:
+get
+right
+move
+put
+left
+left
+move
+left
+move
+left
+left
+jump P1
+BACK:
+left
+left
+move
+put
+left
+left
+TO2:
+move
+right
+move
+left
+left
+P2:
+pebble R1
+halt
+R1:
+get
+move
+put
+left
+move
+put
+left
+left
+move
+right
+move
+left
+left
+jump P2
