@@ -38,7 +38,7 @@ The judge hosts **1,894 tasks** in 5 sections and 26 groups (plus a small School
 | External Competitions | NOI | 18 | 18 |
 | External Competitions | APIO | 9 | 9 |
 | External Competitions | Other Competitions | 4 | 4 |
-| Internal Competitions | General Mini Comps | 293 | 0 |
+| Internal Competitions | General Mini Comps | 293 | 72 |
 | Internal Competitions | Mini Competition 0 | 59 | 0 |
 | Internal Competitions | ICPC Mode (Teams) | 99 | 0 |
 | Internal Competitions | Special Topics | 49 | 0 |
@@ -51,7 +51,7 @@ The judge hosts **1,894 tasks** in 5 sections and 26 groups (plus a small School
 | Local Competitions | La Salle-Pui Ching P.C. | 110 | 0 |
 | Local Competitions | CityU HKSC | 42 | 0 |
 | School Hosted | School Hosted | 6 | 0 |
-| **Total** | | **1,894** | **727** |
+| **Total** | | **1,894** | **799** |
 
 Tasks are posted group by group, in the judge's own order, starting with the Learn section. The "Posted" column is updated with every batch.
 
@@ -64,6 +64,7 @@ Tasks are posted group by group, in the judge's own order, starting with the Lea
 
 ## Notes
 
+- Six General Mini Comps tasks — M2331, M2332, M2333, M2334, M2341, M2342 — are omitted for now (29 Nov 2026) and skipped in the posting order; the sweep continues with M2343 onward.
 - Three tasks (I1802, N1623, ZPE03) have a disabled Submit button on the judge; their questions are archived like the others.
 - Duplicate titles exist on the judge (different IDs); every ID is archived separately, as on the site.
 - All questions belong to their respective setters / the HKOI; this archive is for personal study.
