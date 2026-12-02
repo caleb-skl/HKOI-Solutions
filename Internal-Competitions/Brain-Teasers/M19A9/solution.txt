@@ -1,0 +1,17 @@
+move forward x5
+turn left
+move forward x2
+turn right
+move forward x3
+turn left
+move forward x2
+turn left
+move forward x5
+turn right
+move forward x2
+turn right
+move forward x1
+turn left
+move forward x2
+turn right
+move forward x5
