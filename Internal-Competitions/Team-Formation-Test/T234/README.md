@@ -1,0 +1,30 @@
+# T234 Complete the Sequence
+
+Source: HKOI judge, Team Formation Test (judge.hkoi.org/task/T234). C++17-only function task; template/grader zip `sequence.zip`. (The problem statement is © HKOI, CC BY-SA 4.0.)
+
+**Statement/grader discrepancy (important):** the statement page describes both subtasks as linear, f(x) = (A·x) mod B. The official sample grader shipped in the template zip implements subtask 2 as **geometric**, f(x) = A^x mod B (f(0) = 1, f(i) = f(i−1)·A mod B), and the samples confirm the grader: 5^8 mod 113 = 97 and 123^123 mod 251 = 211 match the sample outputs exactly, while the linear reading would give 40 and 69. This archive follows the grader. The statement was identical on both page loads in the research session (no variant rotation observed for this task).
+
+## Problem
+
+An unknown function f maps {0, …, 255} to {0, …, 255}. You are given X; f(X) is unknown, and you may evaluate f at every other input. Deduce f(X) by writing a program for a register machine: 10,000 registers of 16 bits, r[0] = X initially, all others 0. Your code implements `void construct_instructions(int S)`, appending instructions; afterwards r[0] must hold f(X). Calling f on X or on a value ≥ 256 makes the program incorrect.
+
+Basic instructions: move, store, and, or, xor, not, left, right, add, and f itself. Three further instruction types — mult, mod, cmp — are *expensive*: using 1, 2 or 3 distinct expensive types deducts a further 25%, 35% or 45% of the score. The program may have at most 10^5 instructions. With K instructions, the score is 100% for K ≤ 2000 (S = 1) resp. K ≤ 1500 (S = 2), else (158.291 − 7.669 ln K)% resp. (152.239 − 7.143 ln K)% — about 70% at K = 10^5. It is guaranteed that f(X) is uniquely determined by the other 255 values.
+
+- S = 1: f(x) = (A·x) mod B with 0 ≤ A < B ≤ 256.
+- S = 2 (per the grader): f(x) = A^x mod B with 1 ≤ A < B ≤ 251, B prime.
+
+Sample grader runs: S = 1 with cases (5, 256, 8), (123, 234, 123) prints `OK 40`, `OK 153` (those numbers are the expected f(X) values); S = 2 with (5, 113, 8), (123, 251, 123) prints `OK 97`, `OK 211`. The `Accepted: 100000 instructions used` line in the official sample outputs comes from the setter's reference program, not from the template stub.
+
+## Answer
+
+The emitted program is a fully branchless circuit using **zero expensive instruction types** — every comparison, multiplication and division is synthesised from add/and/or/xor/not/shifts. It first calls f at all 255 permitted arguments (in a frame rotated by X, so the forbidden argument is never touched) and reads any f(i) back through an 8-level multiplexer tree over the stored values.
+
+All arithmetic helpers are built from basic ops: equality/order masks on bytes lifted to 16 bits, shift-and-add multiplication, reciprocal-based modular reduction by a constant, and 16-round long division.
+
+**S = 1, X ≠ 1.** A = f(1) directly. The values D_i = A·i − f(i) = B·⌊Ai/B⌋ are computed for all i by a running product; the least positive D is B·k₀ with k₀ ≤ 2 (the first index where Ai wraps past B has floor 1, and a floor-2 index with the needed parity exists unless A is small — the proof splits at A = 2B/3). Candidates B and B/2 are each verified by congruences (a·i) mod c = f(i) at spread positions (six consecutive positions kill the false candidate 2B whenever A > B/2, since their floors include an odd one), and the answer is (A·X) mod B by long division. The degenerate all-zero case splits A = 0 (answer 0) from B = 256, A = 1 (answer X).
+
+**S = 1, X = 1** (the answer is A itself, which cannot be queried). The running differences |j·f(2) − 2f(j)| are all multiples of B, and their least positive value is provably B or 2B: it equals B·|2⌊Aj/B⌋ − j⌊2A/B⌋|, which is 2B at j = ⌈B/A⌉ when ⌊2A/B⌋ = 0 and B at j = 3 otherwise. For each candidate modulus c (the minimum, or half of it) and each parity case t ∈ {0, 1}, the candidate A′ = (f(2) + t·c)/2 is verified by congruences at six positions; positions covering indices 3 and 4 provably kill the false candidate (2B, A+B), because it survives an index i only when ⌊Ai/B⌋ + i is even, and one of i = 3, 4 always violates that when A < B/2. A fallback covers A ∈ {0, 1} with B = 256.
+
+**S = 2.** Let d′ be the least index ≥ 1, ≠ X, with f = 1; d′ is a multiple of the multiplicative order of A. If no such index exists, the order is X itself with 2X > 255 and the answer is 1. If d′ < X the answer is f(X − d′); if X + d′ ≤ 255 it is f(X + d′). The hard case (d′ > X and X + d′ > 255, so the order is at least 128) recovers B as the largest prime in (max f, 251] dividing the products g₁·g_{d′−1} − 1, g₂·g_{d′−2} − 1, g₃·g_{d′−3} − 1 and the recurrence difference A·f(8) − f(9); each check is validity-masked when its index would be X itself, divisibility uses reciprocal constants for the 23 primes in (128, 251] (magic numbers verified exhaustively in Python over all 16-bit dividends), and the answer is (A · f(X−1)) mod B by long division. One special sub-case, d′ = 2X, is answered directly from f(X+1) and f(1).
+
+**Scores and validation.** The official sample grader accepts both samples: S = 1 uses 84,847 instructions (≈ 71% by the printed formula), S = 2 uses 56,433 (≈ 74%), with no expensive types. A local harness mirroring the grader's semantics exactly was run over: S = 1 — all (A, B) with X = 1 exhaustively (32,896 cases, 0 failures); 361,856 sampled cases over 11 values of X; and a 910,592-case full-X subset (all A, B ≤ 80, the A = 1 / B ∈ {255, 256} edge family, and A ∈ [2B/3, B) for large B). S = 2 — 48,216 sampled cases (all A and primes B ≤ 251, 8 values of X); all 663,040 cases with ord_B(A) ≥ 96 over every X; and 603,392 further cases (ord ∈ [30, 96), plus every pair for B ≤ 47) over every X — 0 failures. The single failure anywhere is (A, B, X) = (1, 255, 255) in S = 1, which is genuinely ambiguous — B = 255 and B = 256 produce identical values at every i ≠ X but different f(X) — so the problem's uniqueness guarantee excludes it. Nothing was submitted to the judge; solutions are written and tested locally only.
