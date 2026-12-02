@@ -16,7 +16,7 @@ The judge hosts **1,894 tasks** in 5 sections and 26 groups (plus a small School
     solution.cpp   ← tasks that are C++-specific (the C-suffixed Learn tasks)
 ```
 
-- **Programming tasks** are answered in **Python**, except the Learn tasks whose ID ends in `C`, which are C++ exercises and are answered in C++ (their `P` twins are answered in Python).
+- **Programming tasks** are answered in a language the task accepts: Python where the task accepts it, C++ for the tasks that are C++-only (including the Learn tasks whose ID ends in `C`, whose `P` twins are answered in Python, and most of the CSP-J/S & NOIP, La Salle-Pui Ching and CityU HKSC sets).
 - **SQL tasks** (the Q-series) are answered in SQL, one query block per sub-question, exactly as the exercise is structured.
 - Every question page links back to the original task on the judge.
 
@@ -38,22 +38,22 @@ The judge hosts **1,894 tasks** in 5 sections and 26 groups (plus a small School
 | External Competitions | NOI | 18 | 18 |
 | External Competitions | APIO | 9 | 9 |
 | External Competitions | Other Competitions | 4 | 4 |
-| Internal Competitions | General Mini Comps | 293 | 72 |
-| Internal Competitions | Mini Competition 0 | 59 | 0 |
-| Internal Competitions | ICPC Mode (Teams) | 99 | 0 |
-| Internal Competitions | Special Topics | 49 | 0 |
-| Internal Competitions | Brain Teasers | 30 | 0 |
-| Internal Competitions | Team Formation Test | 107 | 0 |
-| Local Competitions | HKOI - Junior | 99 | 0 |
-| Local Competitions | HKOI - Senior | 96 | 0 |
-| Local Competitions | HKGOI | 18 | 0 |
-| Local Competitions | CSP-J/S & NOIP | 159 | 0 |
-| Local Competitions | La Salle-Pui Ching P.C. | 110 | 0 |
-| Local Competitions | CityU HKSC | 42 | 0 |
-| School Hosted | School Hosted | 6 | 0 |
-| **Total** | | **1,894** | **799** |
+| Internal Competitions | General Mini Comps | 293 | 287 |
+| Internal Competitions | Mini Competition 0 | 59 | 59 |
+| Internal Competitions | ICPC Mode (Teams) | 99 | 99 |
+| Internal Competitions | Special Topics | 49 | 49 |
+| Internal Competitions | Brain Teasers | 30 | 30 |
+| Internal Competitions | Team Formation Test | 107 | 107 |
+| Local Competitions | HKOI - Junior | 99 | 99 |
+| Local Competitions | HKOI - Senior | 96 | 96 |
+| Local Competitions | HKGOI | 18 | 18 |
+| Local Competitions | CSP-J/S & NOIP | 159 | 159 |
+| Local Competitions | La Salle-Pui Ching P.C. | 110 | 110 |
+| Local Competitions | CityU HKSC | 42 | 42 |
+| School Hosted | School Hosted | 6 | 6 |
+| **Total** | | **1,894** | **1,888** |
 
-Tasks are posted group by group, in the judge's own order, starting with the Learn section. The "Posted" column is updated with every batch.
+The archive is complete: every task on the judge is posted, except the six omitted General Mini Comps tasks noted below.
 
 ## Conventions
 
@@ -64,7 +64,7 @@ Tasks are posted group by group, in the judge's own order, starting with the Lea
 
 ## Notes
 
-- Six General Mini Comps tasks — M2331, M2332, M2333, M2334, M2341, M2342 — are omitted for now (29 Nov 2026) and skipped in the posting order; the sweep continues with M2343 onward.
+- Six General Mini Comps tasks — M2331, M2332, M2333, M2334, M2341, M2342 — are omitted at the owner's request (29 Nov 2026); they are the only tasks not posted.
 - Three tasks (I1802, N1623, ZPE03) have a disabled Submit button on the judge; their questions are archived like the others.
 - Duplicate titles exist on the judge (different IDs); every ID is archived separately, as on the site.
 - All questions belong to their respective setters / the HKOI; this archive is for personal study.
